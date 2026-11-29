@@ -34,11 +34,15 @@ cmake --build build --target fix-format    # apply changes
 ### xmake (Alternative)
 
 ```bash
-xmake                 # build default targets (LdsGen, test_ldsgen, verify_basic, verify_sphere)
-xmake test            # build and run the doctest suite
-xmake build LdsGen    # build the static library only
-xmake run test_ldsgen # run the test binary
-xmake clean           # clean build artifacts (do not delete build/ by hand)
+xmake f -m release -y                  # configure
+xmake -y                              # build default targets (LdsGen, test_ldsgen, examples)
+xmake test -v                         # build and run the doctest suite
+xmake build LdsGen                    # build the static library only
+xmake run test_ldsgen                 # run the test binary
+xmake f -m release -y --benchmarks=y  # build every bench/*.cpp (bench_all, bench_sphere)
+xmake f -m release -y --tests=n       # skip the test suite
+xmake install -o staging              # install headers, library, CMake package files
+xmake clean                           # clean build artifacts (do not delete build/ by hand)
 ```
 
 ### Running Single Tests (Doctest)
