@@ -53,10 +53,10 @@ end
 if is_plat("linux") then
     add_cxflags("-Wconversion", {force = true})
     add_syslinks("pthread")
+    add_cxflags("-Wno-unused-command-line-argument", {force = true})
     -- Termux/Android ships its libc++ headers under $PREFIX
     local prefix = os.getenv("PREFIX")
     if prefix then
-        add_cxflags("-Wno-unused-command-line-argument", {force = true})
         add_sysincludedirs(prefix .. "/include/c++/v1", {public = true})
     end
 elseif is_plat("windows") then
